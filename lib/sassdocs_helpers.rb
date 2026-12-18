@@ -68,7 +68,7 @@ module SassdocsHelpers
       if param.description
         encoded_description = param.description.gsub("|", "&#124;")
         ## Remove unnecessary line breaks
-        description_without_linebreaks = encoded_description.gsub(/\n/m, "").sub(/\r/m, "")
+        description_without_linebreaks = encoded_description.gsub(/\n/m, "").gsub(/\r/m, "")
         param.description = description_without_linebreaks
       else
         param.description = no_data
